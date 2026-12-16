@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RefAPA7 · Referencias APA 7 paso a paso</title>
+<meta name="description" content="RefAPA7 genera referencias en estilo APA 7 respondiendo preguntas sencillas. 81 tipos de recurso, 11 idiomas, sin cuenta. Gratis en Google Play.">
+<meta name="theme-color" content="#0F2A4A">
+<meta property="og:title" content="RefAPA7 · Referencias APA 7 paso a paso">
+<meta property="og:description" content="Genera referencias APA 7 respondiendo preguntas sencillas. Gratis en Google Play.">
+<meta property="og:image" content="img/portada.png">
+<link rel="icon" href="img/icono.png">
+<style>
+:root{
+  --navy:#0F2A4A;--navy2:#16365d;--orange:#F59E0B;--sky:#7AA6E0;
+  --bg:#f6f8fb;--card:#ffffff;--ink:#14263d;--muted:#51627a;--line:#d6dfea;--accent:#1d4f91;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1624;--card:#112238;--ink:#e8eef7;--muted:#9fb0c6;--line:#24384f;--accent:#7db2f5}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 28px}
+
+/* barra superior */
+header.top{position:sticky;top:0;z-index:10;background:rgba(15,42,74,.96);backdrop-filter:blur(6px);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav.menu{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav.menu a{color:#cfe0f7;text-decoration:none;font-size:.95rem}
+nav.menu a:hover{color:#fff}
+.lang{display:flex;border:1px solid #3b5a82;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#cfe0f7;padding:5px 11px;font:inherit;font-size:.85rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--orange);color:#1b1200;font-weight:700}
+@media (max-width:720px){nav.menu a{display:none}}
+
+/* portada */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding-top:54px;padding-bottom:54px}
+.hero h1{font-size:clamp(2rem,4.8vw,3.1rem);letter-spacing:-.01em}
+.hero h1 b{color:var(--orange)}
+.hero p{color:#cfe0f7;font-size:1.12rem;max-width:46ch;margin:16px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:1rem}
+.btn.play{background:#fff;color:#0F2A4A}
+.btn.play:hover{background:#eef4fc}
+.btn.ghost{border-color:#5d7ea8;color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:22px;height:22px;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:.82rem;color:#cfe0f7;border:1px solid #3b5a82;border-radius:999px;padding:4px 11px}
+.phone{justify-self:center;width:min(270px,70vw);border-radius:34px;border:8px solid #0a1a2e;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(3deg)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px}
+.hero .phone{max-height:520px;overflow:hidden}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .phone{transform:none;order:-1;width:190px;max-height:300px;margin-bottom:6px}}
+
+section{padding:56px 0}
+section.alt{background:var(--card);border-block:1px solid var(--line)}
+
+/* ventajas */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+section.alt .card{background:var(--bg)}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--orange);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* pasos */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;position:relative;padding:20px 20px 20px 66px;background:var(--bg);border:1px solid var(--line);border-radius:18px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#1b1200;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;margin-bottom:3px}
+.steps span{color:var(--muted);font-size:.95rem}
+.ex{margin-top:26px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.ex small{color:#9fb7d6;display:block;margin-bottom:6px;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.ex p{margin:0;font:1.08rem/1.6 Georgia,"Times New Roman",serif;padding-left:2.2em;text-indent:-2.2em}
+
+/* capturas */
+.shots{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.shots figure{margin:0;width:min(250px,70vw)}
+.shots .phone{transform:none;width:100%}
+.shots figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:10px}
+
+/* tutoriales */
+.tut{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tut .btn{background:var(--navy);color:#fff}
+.tut .btn.yt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.tut .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.tut small{color:var(--muted)}
+
+/* pie */
+footer{background:var(--navy);color:#cfe0f7;padding:34px 0 44px;font-size:.93rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer a{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer p{margin:0;flex-basis:100%;color:#9fb7d6;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/icono.png" alt="" width="30" height="30">RefAPA7</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#ventajas" data-i="nav1">Ventajas</a>
+      <a href="#como" data-i="nav2">Cómo funciona</a>
+      <a href="#tutoriales" data-i="nav3">Tutoriales</a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-l="es" aria-pressed="true">ES</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span data-i="h1a">Tus referencias APA 7,</span> <b data-i="h1b">paso a paso</b></h1>
+      <p data-i="sub">Responde unas preguntas sencillas y RefAPA7 arma la referencia con el formato correcto. Sin cuenta, sin complicaciones.</p>
+      <div class="cta">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.fenixazulapps.refapa7" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0F2A4A" d="M4 2.6v18.8c0 .5.6.8 1 .5l15.6-9.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5z"/></svg>
+          <span data-i="play">Descargar en Google Play</span>
+        </a>
+        <a class="btn ghost" href="#tutoriales" data-i="seetut">Ver tutoriales</a>
+        <a class="btn ghost" href="https://www.youtube.com/@RefAPA7" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b30" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9L15.2 12z"/></svg><span data-i="ytb">Canal de YouTube</span></a>
+      </div>
+      <div class="tags">
+        <span data-i="t1">Gratis</span><span data-i="t2">81 tipos de recurso</span><span data-i="t3">11 idiomas</span><span data-i="t4">Sin cuenta</span>
+      </div>
+    </div>
+    <div class="phone"><img src="img/captura-referencia.png" width="420" height="846" alt="Pantalla de RefAPA7 con una referencia APA 7 generada" data-ia="alt1"></div>
+  </div>
+</div>
+
+<section id="ventajas">
+  <div class="wrap">
+    <h2 data-i="vh">Hecha para citar bien, sin memorizar normas</h2>
+    <p class="lead" data-i="vl">RefAPA7 te hace las preguntas según el tipo de recurso y se encarga del orden, la cursiva, las mayúsculas y la puntuación.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">7</div><h3 data-i="c1t">Estilo APA 7.ª edición</h3><p data-i="c1p">Autores, fechas, títulos y editoriales con el formato de APA 7, adaptado a la ortografía de cada idioma.</p></div>
+      <div class="card"><div class="ic">81</div><h3 data-i="c2t">81 tipos de recurso</h3><p data-i="c2p">Libros, revistas, artículos, páginas web, videos, redes sociales, leyes, tesis, software y más.</p></div>
+      <div class="card"><div class="ic">DOI</div><h3 data-i="c3t">Búsqueda por DOI o ISBN</h3><p data-i="c3p">Escribe el DOI o el ISBN y la app rellena los datos para que solo los revises.</p></div>
+      <div class="card"><div class="ic">11</div><h3 data-i="c4t">11 idiomas</h3><p data-i="c4p">Español, inglés, portugués, francés, italiano, alemán, turco, indonesio, coreano, japonés y chino.</p></div>
+      <div class="card"><div class="ic">+</div><h3 data-i="c5t">Varias referencias, un documento</h3><p data-i="c5p">Reúne todas tus referencias en orden alfabético, con sangría francesa, y descárgalas en Word.</p></div>
+      <div class="card"><div class="ic">0</div><h3 data-i="c6t">Sin registro</h3><p data-i="c6p">No pide cuenta ni correo. Empiezas con créditos de bienvenida y puedes ganar más cada día.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="como">
+  <div class="wrap">
+    <h2 data-i="sh">Cómo funciona</h2>
+    <p class="lead" data-i="sl">Tres pasos y la referencia está lista para copiar.</p>
+    <ol class="steps">
+      <li><b data-i="s1t">Elige el recurso</b><span data-i="s1p">Físico o digital, y luego el tipo: libro, artículo, página web…</span></li>
+      <li><b data-i="s2t">Responde las preguntas</b><span data-i="s2p">Autor, año, título y lo que pida ese tipo de recurso. Si no hay datos, la app te guía.</span></li>
+      <li><b data-i="s3t">Copia o guarda</b><span data-i="s3p">Copia la referencia, guárdala en tu lista o súmala a un documento.</span></li>
+    </ol>
+    <div class="ex">
+      <small data-i="exl">Ejemplo de resultado</small>
+      <p>García Márquez, G. (2004). <i>Cien años de soledad</i>. Cátedra.</p>
+    </div>
+  </div>
+</section>
+
+<section id="capturas">
+  <div class="wrap">
+    <h2 data-i="ph">La app por dentro</h2>
+    <p class="lead" data-i="pl">Pantallas sencillas, con tema claro, oscuro o automático y tamaño de letra ajustable.</p>
+    <div class="shots">
+      <figure><div class="phone"><img src="img/captura-referencia.png" width="420" height="846" loading="lazy" alt="Referencia generada con la estructura aplicada" data-ia="alt2"></div><figcaption data-i="cap1">Referencia generada, con su estructura</figcaption></figure>
+      <figure><div class="phone"><img src="img/captura-2.png" width="420" height="849" loading="lazy" alt="Documento con varias referencias listo para descargar" data-ia="alt3"></div><figcaption data-i="cap2">Documento con varias referencias</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="tutoriales">
+  <div class="wrap">
+    <h2 data-i="th">Tutoriales en video</h2>
+    <p class="lead" data-i="tl">Aprende a usar RefAPA7 con videos cortos en YouTube.</p>
+    <div class="tut">
+      <a class="btn" id="tutBtn" href="#tutoriales" rel="noopener" aria-disabled="true"><span id="tutTxt" data-i="tbtn">Ver la lista de reproducción</span></a>
+      <a class="btn yt" href="https://www.youtube.com/@RefAPA7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b30" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9L15.2 12z"/></svg><span data-i="ytb">Canal de YouTube</span></a>
+      <small id="tutNote"></small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>RefAPA7</b> · <span data-i="fdev">una app de Fénix Azul Apps</span></div>
+    <nav aria-label="Legal">
+      <a href="privacidad.html" data-i="fpriv">Política de privacidad</a>
+      <a href="terminos.html" data-i="fterm">Términos de uso</a>
+      <a href="https://www.youtube.com/@RefAPA7" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:reportesrefapa7@gmail.com" data-i="fcont">Contacto</a>
+    </nav>
+    <p data-i="fnote">APA es una marca de la American Psychological Association. RefAPA7 es una app independiente y no está afiliada a la APA. Google Play es una marca de Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Configuración ---------- */
+/* tutoriales.json (mismo archivo que usará la app): {"es":"https://www.youtube.com/playlist?list=…","en":"…"}
+   Si el idioma no tiene enlace, se usa el de respaldo. Solo se aceptan enlaces https de YouTube. */
+var FALLBACK='en';
+/* ---------- Textos ---------- */
+var T={
+es:{nav1:'Ventajas',nav2:'Cómo funciona',nav3:'Tutoriales',h1a:'Tus referencias APA 7,',h1b:'paso a paso',
+sub:'Responde unas preguntas sencillas y RefAPA7 arma la referencia con el formato correcto. Sin cuenta, sin complicaciones.',
+play:'Descargar en Google Play',seetut:'Ver tutoriales',ytb:'Canal de YouTube',t1:'Gratis',t2:'81 tipos de recurso',t3:'11 idiomas',t4:'Sin cuenta',
+vh:'Hecha para citar bien, sin memorizar normas',vl:'RefAPA7 te hace las preguntas según el tipo de recurso y se encarga del orden, la cursiva, las mayúsculas y la puntuación.',
+c1t:'Estilo APA 7.ª edición',c1p:'Autores, fechas, títulos y editoriales con el formato de APA 7, adaptado a la ortografía de cada idioma.',
+c2t:'81 tipos de recurso',c2p:'Libros, revistas, artículos, páginas web, videos, redes sociales, leyes, tesis, software y más.',
+c3t:'Búsqueda por DOI o ISBN',c3p:'Escribe el DOI o el ISBN y la app rellena los datos para que solo los revises.',
+c4t:'11 idiomas',c4p:'Español, inglés, portugués, francés, italiano, alemán, turco, indonesio, coreano, japonés y chino.',
+c5t:'Varias referencias, un documento',c5p:'Reúne todas tus referencias en orden alfabético, con sangría francesa, y descárgalas en Word.',
+c6t:'Sin registro',c6p:'No pide cuenta ni correo. Empiezas con créditos de bienvenida y puedes ganar más cada día.',
+sh:'Cómo funciona',sl:'Tres pasos y la referencia está lista para copiar.',
+s1t:'Elige el recurso',s1p:'Físico o digital, y luego el tipo: libro, artículo, página web…',
+s2t:'Responde las preguntas',s2p:'Autor, año, título y lo que pida ese tipo de recurso. Si no hay datos, la app te guía.',
+s3t:'Copia o guarda',s3p:'Copia la referencia, guárdala en tu lista o súmala a un documento.',exl:'Ejemplo de resultado',
+ph:'La app por dentro',pl:'Pantallas sencillas, con tema claro, oscuro o automático y tamaño de letra ajustable.',
+cap1:'Referencia generada, con su estructura',cap2:'Documento con varias referencias',
+th:'Tutoriales en video',tl:'Aprende a usar RefAPA7 con videos cortos en YouTube.',tbtn:'Ver la lista de reproducción',
+tsoon:'Próximamente',tfb:'Mientras tanto, los videos están en otro idioma.',
+fdev:'una app de Fénix Azul Apps',fpriv:'Política de privacidad',fterm:'Términos de uso',fcont:'Contacto',
+fnote:'APA es una marca de la American Psychological Association. RefAPA7 es una app independiente y no está afiliada a la APA. Google Play es una marca de Google LLC.',
+alt1:'Pantalla de RefAPA7 con una referencia APA 7 generada',alt2:'Referencia generada con la estructura aplicada',alt3:'Documento con varias referencias listo para descargar',
+title:'RefAPA7 · Referencias APA 7 paso a paso'},
+en:{nav1:'Features',nav2:'How it works',nav3:'Tutorials',h1a:'Your APA 7 references,',h1b:'step by step',
+sub:'Answer a few simple questions and RefAPA7 builds the reference in the correct format. No account, no hassle.',
+play:'Get it on Google Play',seetut:'Watch tutorials',ytb:'YouTube channel',t1:'Free',t2:'81 resource types',t3:'11 languages',t4:'No account',
+vh:'Built to cite correctly, without memorizing rules',vl:'RefAPA7 asks the right questions for each resource type and takes care of order, italics, capitalization and punctuation.',
+c1t:'APA 7th edition style',c1p:'Authors, dates, titles and publishers formatted as APA 7 requires, adapted to each language.',
+c2t:'81 resource types',c2p:'Books, journals, articles, web pages, videos, social media, laws, theses, software and more.',
+c3t:'DOI and ISBN lookup',c3p:'Enter the DOI or ISBN and the app fills in the details so you only have to check them.',
+c4t:'11 languages',c4p:'Spanish, English, Portuguese, French, Italian, German, Turkish, Indonesian, Korean, Japanese and Chinese.',
+c5t:'Many references, one document',c5p:'Gather all your references in alphabetical order, with hanging indent, and download them as Word.',
+c6t:'No sign-up',c6p:'No account or email needed. You start with welcome credits and can earn more every day.',
+sh:'How it works',sl:'Three steps and your reference is ready to copy.',
+s1t:'Pick the resource',s1p:'Physical or digital, then the type: book, article, web page…',
+s2t:'Answer the questions',s2p:'Author, year, title and whatever that resource type needs. If data is missing, the app guides you.',
+s3t:'Copy or save',s3p:'Copy the reference, save it to your list or add it to a document.',exl:'Sample result',
+ph:'Inside the app',pl:'Simple screens with light, dark or automatic theme and adjustable text size.',
+cap1:'A generated reference, with its structure',cap2:'A document with several references',
+th:'Video tutorials',tl:'Learn to use RefAPA7 with short videos on YouTube.',tbtn:'Open the playlist',
+tsoon:'Coming soon',tfb:'For now, the videos are in another language.',
+fdev:'an app by Fénix Azul Apps',fpriv:'Privacy policy',fterm:'Terms of use',fcont:'Contact',
+fnote:'APA is a trademark of the American Psychological Association. RefAPA7 is an independent app and is not affiliated with the APA. Google Play is a trademark of Google LLC.',
+alt1:'RefAPA7 screen showing a generated APA 7 reference',alt2:'Generated reference with the structure applied',alt3:'Document with several references ready to download',
+title:'RefAPA7 · APA 7 references, step by step'}
+};
+var lang='es',tut=null;
+function esYT(u){try{var x=new URL(u);return x.protocol==='https:'&&/^(www\.|m\.)?(youtube\.com|youtu\.be)$/.test(x.hostname)}catch(e){return false}}
+function pintaTut(){
+  var b=document.getElementById('tutBtn'),n=document.getElementById('tutNote'),t=T[lang],u=tut&&tut[lang],fb=false;
+  if(!(u&&esYT(u))){u=tut&&tut[FALLBACK];fb=!!(u&&esYT(u))&&lang!==FALLBACK}
+  if(u&&esYT(u)){b.href=u;b.target='_blank';b.setAttribute('aria-disabled','false');n.textContent=fb?t.tfb:''}
+  else{b.removeAttribute('target');b.href='#tutoriales';b.setAttribute('aria-disabled','true');document.getElementById('tutTxt').textContent=t.tsoon;n.textContent=''}
+}
+function aplica(l){
+  lang=T[l]?l:'es';var t=T[lang];document.documentElement.lang=lang;document.title=t.title;
+  [].forEach.call(document.querySelectorAll('[data-i]'),function(e){if(t[e.dataset.i]!=null)e.textContent=t[e.dataset.i]});
+  [].forEach.call(document.querySelectorAll('[data-ia]'),function(e){e.alt=t[e.dataset.ia]});
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false')});
+  try{localStorage.setItem('ra7_web_lang',lang)}catch(e){}
+  pintaTut();
+}
+[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){aplica(b.dataset.l)})});
+var ini='es';try{ini=localStorage.getItem('ra7_web_lang')||((navigator.language||'es').slice(0,2)==='es'?'es':'en')}catch(e){}
+aplica(ini);
+fetch('tutoriales.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){tut=j;pintaTut()}).catch(function(){});
+</script>
+</body>
+</html>
