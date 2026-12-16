@@ -261,13 +261,28 @@ fnote:'APA is a trademark of the American Psychological Association. RefAPA7 is 
 alt1:'RefAPA7 screen showing a generated APA 7 reference',alt2:'Generated reference with the structure applied',alt3:'Document with several references ready to download',
 title:'RefAPA7 · APA 7 references, step by step'}
 };
-var lang='es',tut=null;
+/* Enlaces de respaldo (los mismos de tutoriales.json): el botón funciona aunque el archivo no cargue */
+var tut={
+ "es": "https://www.youtube.com/playlist?list=PLK8bO8H6YT-Y",
+ "en": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "pt": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "fr": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "it": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "de": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "tr": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "id": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "ko": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "ja": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI",
+ "zh": "https://www.youtube.com/playlist?list=PLdUM4hwm_9RI"
+};
+var lang='es';
 function esYT(u){try{var x=new URL(u);return x.protocol==='https:'&&/^(www\.|m\.)?(youtube\.com|youtu\.be)$/.test(x.hostname)}catch(e){return false}}
 function pintaTut(){
-  var b=document.getElementById('tutBtn'),n=document.getElementById('tutNote'),t=T[lang],u=tut&&tut[lang],fb=false;
-  if(!(u&&esYT(u))){u=tut&&tut[FALLBACK];fb=!!(u&&esYT(u))&&lang!==FALLBACK}
-  if(u&&esYT(u)){b.href=u;b.target='_blank';b.setAttribute('aria-disabled','false');n.textContent=fb?t.tfb:''}
-  else{b.removeAttribute('target');b.href='#tutoriales';b.setAttribute('aria-disabled','true');document.getElementById('tutTxt').textContent=t.tsoon;n.textContent=''}
+  var b=document.getElementById('tutBtn'),n=document.getElementById('tutNote'),t=T[lang],u=tut[lang],fb=false;
+  if(!esYT(u)){u=tut[FALLBACK];fb=lang!==FALLBACK}
+  if(!esYT(u))u='https://www.youtube.com/@RefAPA7';
+  b.href=u;b.target='_blank';b.setAttribute('aria-disabled','false');
+  document.getElementById('tutTxt').textContent=t.tbtn;n.textContent=fb?t.tfb:'';
 }
 function aplica(l){
   lang=T[l]?l:'es';var t=T[lang];document.documentElement.lang=lang;document.title=t.title;
@@ -280,7 +295,7 @@ function aplica(l){
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){aplica(b.dataset.l)})});
 var ini='es';try{ini=localStorage.getItem('ra7_web_lang')||((navigator.language||'es').slice(0,2)==='es'?'es':'en')}catch(e){}
 aplica(ini);
-fetch('tutoriales.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){tut=j;pintaTut()}).catch(function(){});
+fetch('tutoriales.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j)Object.keys(j).forEach(function(k){if(typeof j[k]==='string'&&esYT(j[k]))tut[k]=j[k]});pintaTut()}).catch(function(){});
 </script>
 </body>
 </html>
