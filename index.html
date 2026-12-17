@@ -87,7 +87,7 @@ section.alt .card{background:var(--bg)}
 
 /* capturas */
 .shots{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
-.shots figure{margin:0;width:min(250px,70vw)}
+.shots figure{margin:0;width:min(230px,70vw)}
 .shots .phone{transform:none;width:100%}
 .shots figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:10px}
 
@@ -180,7 +180,7 @@ footer p{margin:0;flex-basis:100%;color:#9fb7d6;font-size:.85rem}
       <div class="card"><div class="ic">81</div><h3 data-i="c2t">81 tipos de recurso</h3><p data-i="c2p">Libros, revistas, artículos, páginas web, videos, redes sociales, leyes, tesis, software y más.</p></div>
       <div class="card"><div class="ic">DOI</div><h3 data-i="c3t">Búsqueda por DOI o ISBN</h3><p data-i="c3p">Escribe el DOI o el ISBN y la app rellena los datos para que solo los revises.</p></div>
       <div class="card"><div class="ic">11</div><h3 data-i="c4t">11 idiomas</h3><p data-i="c4p">Español, inglés, portugués, francés, italiano, alemán, turco, indonesio, coreano, japonés y chino.</p></div>
-      <div class="card"><div class="ic">+</div><h3 data-i="c5t">Varias referencias, un documento</h3><p data-i="c5p">Reúne todas tus referencias en orden alfabético, con sangría francesa, y descárgalas en Word.</p></div>
+      <div class="card"><div class="ic">+</div><h3 data-i="c5t">Varias referencias, un documento</h3><p data-i="c5p">Reúne todas tus referencias en orden alfabético, con sangría francesa, y descárgalas en Word o PDF.</p></div>
       <div class="card"><div class="ic">0</div><h3 data-i="c6t">Sin registro</h3><p data-i="c6p">No pide cuenta ni correo. Empiezas con créditos de bienvenida y puedes ganar más cada día.</p></div>
     </div>
   </div>
@@ -226,8 +226,14 @@ footer p{margin:0;flex-basis:100%;color:#9fb7d6;font-size:.85rem}
     <h2 data-i="ph">La app por dentro</h2>
     <p class="lead" data-i="pl">Pantallas sencillas, con tema claro, oscuro o automático y tamaño de letra ajustable.</p>
     <div class="shots">
-      <figure><div class="phone"><img src="img/captura-referencia.png" width="420" height="846" loading="lazy" alt="Referencia generada con la estructura aplicada" data-ia="alt2"></div><figcaption data-i="cap1">Referencia generada, con su estructura</figcaption></figure>
-      <figure><div class="phone"><img src="img/captura-2.png" width="420" height="849" loading="lazy" alt="Documento con varias referencias listo para descargar" data-ia="alt3"></div><figcaption data-i="cap2">Documento con varias referencias</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-1.png" width="480" height="958" loading="lazy" alt="Inicio con el saldo de créditos y las opciones" data-ia="sa1"></div><figcaption data-i="sc1">Inicio con el saldo de créditos y las opciones</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-2.png" width="480" height="958" loading="lazy" alt="Menú con regalo diario y tutoriales en video" data-ia="sa2"></div><figcaption data-i="sc2">Menú con regalo diario y tutoriales en video</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-3.png" width="480" height="958" loading="lazy" alt="Referencia generada, con su estructura" data-ia="sa3"></div><figcaption data-i="sc3">Referencia generada, con su estructura</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-8.png" width="480" height="958" loading="lazy" alt="Búsqueda por DOI o ISBN" data-ia="sa8"></div><figcaption data-i="sc8">Búsqueda por DOI o ISBN</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-4.png" width="480" height="958" loading="lazy" alt="Documento en Word o PDF" data-ia="sa4"></div><figcaption data-i="sc4">Documento en Word o PDF</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-5.png" width="480" height="958" loading="lazy" alt="11 idiomas y temas de color" data-ia="sa5"></div><figcaption data-i="sc5">11 idiomas y temas de color</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-6.png" width="480" height="958" loading="lazy" alt="Regalo diario gratis" data-ia="sa6"></div><figcaption data-i="sc6">Regalo diario gratis</figcaption></figure>
+      <figure><div class="phone"><img src="img/app-7.png" width="480" height="958" loading="lazy" alt="Tutoriales en video en tu idioma" data-ia="sa7"></div><figcaption data-i="sc7">Tutoriales en video en tu idioma</figcaption></figure>
     </div>
   </div>
 </section>
@@ -267,7 +273,7 @@ var FALLBACK='en';
 var T={
 es:{d:{
  tabs:['Libro','Artículo de revista','Página web'],ex:'Datos de ejemplo: cámbielos por los suyos. Todo se calcula en su navegador; no se envía nada.',
- lab:'Referencia APA 7',est:'Estructura aplicada',copy:'Copiar referencia',reset:'Restaurar ejemplo',ok:'Copiada',cta:'¿Quieres los 81 tipos, la búsqueda por DOI y los documentos en Word?',play:'Descargar la app',
+ lab:'Referencia APA 7',est:'Estructura aplicada',copy:'Copiar referencia',reset:'Restaurar ejemplo',ok:'Copiada',cta:'¿Quieres los 81 tipos, la búsqueda por DOI y los documentos en Word y PDF?',play:'Descargar la app',
  and:' y ',nd:'s. f.',ed:function(n){return n+'.ª ed.'},
  months:['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
  f:{a1s:'Apellido(s) del autor',a1n:'Nombre(s) del autor',a2s:'Apellido(s) del 2.º autor (opcional)',a2n:'Nombre(s) del 2.º autor',year:'Año',title:'Título',pub:'Editorial',edi:'Edición',art:'Título del artículo',jr:'Nombre de la revista',vol:'Volumen',iss:'Número',pg:'Páginas (ej. 45-60)',doi:'DOI',au:'Autor (organización, o persona como «Pérez, J.»)',mo:'Mes',day:'Día',pt:'Título de la página',site:'Nombre del sitio (si es distinto del autor)',url:'Enlace',none:'—'},
@@ -283,14 +289,14 @@ c1t:'Estilo APA 7.ª edición',c1p:'Autores, fechas, títulos y editoriales con 
 c2t:'81 tipos de recurso',c2p:'Libros, revistas, artículos, páginas web, videos, redes sociales, leyes, tesis, software y más.',
 c3t:'Búsqueda por DOI o ISBN',c3p:'Escribe el DOI o el ISBN y la app rellena los datos para que solo los revises.',
 c4t:'11 idiomas',c4p:'Español, inglés, portugués, francés, italiano, alemán, turco, indonesio, coreano, japonés y chino.',
-c5t:'Varias referencias, un documento',c5p:'Reúne todas tus referencias en orden alfabético, con sangría francesa, y descárgalas en Word.',
+c5t:'Varias referencias, un documento',c5p:'Reúne todas tus referencias en orden alfabético, con sangría francesa, y descárgalas en Word o PDF.',
 c6t:'Sin registro',c6p:'No pide cuenta ni correo. Empiezas con créditos de bienvenida y puedes ganar más cada día.',
 sh:'Cómo funciona',sl:'Tres pasos y la referencia está lista para copiar.',
 s1t:'Elige el recurso',s1p:'Físico o digital, y luego el tipo: libro, artículo, página web…',
 s2t:'Responde las preguntas',s2p:'Autor, año, título y lo que pida ese tipo de recurso. Si no hay datos, la app te guía.',
 s3t:'Copia o guarda',s3p:'Copia la referencia, guárdala en tu lista o súmala a un documento.',exl:'Ejemplo de resultado',
 ph:'La app por dentro',pl:'Pantallas sencillas, con tema claro, oscuro o automático y tamaño de letra ajustable.',
-cap1:'Referencia generada, con su estructura',cap2:'Documento con varias referencias',
+cap1:'Referencia generada, con su estructura',sc8:'Búsqueda por DOI o ISBN',sa8:'Búsqueda por DOI o ISBN',sc1:'Inicio con el saldo de créditos y las opciones',sc2:'Menú con regalo diario y tutoriales en video',sc3:'Referencia generada, con su estructura',sc4:'Documento en Word o PDF',sc5:'11 idiomas y temas de color',sc6:'Regalo diario gratis',sc7:'Tutoriales en video en tu idioma',sa1:'Inicio con el saldo de créditos y las opciones',sa2:'Menú con regalo diario y tutoriales en video',sa3:'Referencia generada, con su estructura',sa4:'Documento en Word o PDF',sa5:'11 idiomas y temas de color',sa6:'Regalo diario gratis',sa7:'Tutoriales en video en tu idioma',cap2:'Documento con varias referencias',
 th:'Tutoriales en video',tl:'Aprende a usar RefAPA7 con videos cortos en YouTube.',tbtn:'Ver la lista de reproducción',
 tsoon:'Próximamente',tfb:'Mientras tanto, los videos están en otro idioma.',
 fdev:'una app de Aplicaciones Fenix Azul',fpriv:'Política de privacidad',fterm:'Términos de uso',fcont:'Contacto',
@@ -299,7 +305,7 @@ alt1:'Pantalla de RefAPA7 con una referencia APA 7 generada',alt2:'Referencia ge
 title:'RefAPA7 · Referencias APA 7 paso a paso'},
 en:{d:{
  tabs:['Book','Journal article','Web page'],ex:'Sample data: replace it with yours. Everything is calculated in your browser; nothing is sent.',
- lab:'APA 7 reference',est:'Structure applied',copy:'Copy reference',reset:'Restore example',ok:'Copied',cta:'Want all 81 types, DOI lookup and Word documents?',play:'Get the app',
+ lab:'APA 7 reference',est:'Structure applied',copy:'Copy reference',reset:'Restore example',ok:'Copied',cta:'Want all 81 types, DOI lookup and Word and PDF documents?',play:'Get the app',
  and:', & ',nd:'n.d.',ed:function(n){var k=n%100,x=(k>=11&&k<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');return n+x+' ed.'},
  months:['','January','February','March','April','May','June','July','August','September','October','November','December'],
  f:{a1s:'Author last name',a1n:'Author first name(s)',a2s:'2nd author last name (optional)',a2n:'2nd author first name(s)',year:'Year',title:'Title',pub:'Publisher',edi:'Edition',art:'Article title',jr:'Journal name',vol:'Volume',iss:'Issue',pg:'Pages (e.g. 45-60)',doi:'DOI',au:'Author (organization, or person as “Smith, J.”)',mo:'Month',day:'Day',pt:'Page title',site:'Site name (if different from the author)',url:'URL',none:'—'},
@@ -315,14 +321,14 @@ c1t:'APA 7th edition style',c1p:'Authors, dates, titles and publishers formatted
 c2t:'81 resource types',c2p:'Books, journals, articles, web pages, videos, social media, laws, theses, software and more.',
 c3t:'DOI and ISBN lookup',c3p:'Enter the DOI or ISBN and the app fills in the details so you only have to check them.',
 c4t:'11 languages',c4p:'Spanish, English, Portuguese, French, Italian, German, Turkish, Indonesian, Korean, Japanese and Chinese.',
-c5t:'Many references, one document',c5p:'Gather all your references in alphabetical order, with hanging indent, and download them as Word.',
+c5t:'Many references, one document',c5p:'Gather all your references in alphabetical order, with hanging indent, and download them as Word or PDF.',
 c6t:'No sign-up',c6p:'No account or email needed. You start with welcome credits and can earn more every day.',
 sh:'How it works',sl:'Three steps and your reference is ready to copy.',
 s1t:'Pick the resource',s1p:'Physical or digital, then the type: book, article, web page…',
 s2t:'Answer the questions',s2p:'Author, year, title and whatever that resource type needs. If data is missing, the app guides you.',
 s3t:'Copy or save',s3p:'Copy the reference, save it to your list or add it to a document.',exl:'Sample result',
 ph:'Inside the app',pl:'Simple screens with light, dark or automatic theme and adjustable text size.',
-cap1:'A generated reference, with its structure',cap2:'A document with several references',
+cap1:'A generated reference, with its structure',sc8:'DOI or ISBN lookup',sa8:'DOI or ISBN lookup',sc1:'Home with your credit balance and the options',sc2:'Menu with the daily gift and video tutorials',sc3:'A generated reference, with its structure',sc4:'A document in Word or PDF',sc5:'11 languages and color themes',sc6:'Free daily gift',sc7:'Video tutorials in your language',sa1:'Home with your credit balance and the options',sa2:'Menu with the daily gift and video tutorials',sa3:'A generated reference, with its structure',sa4:'A document in Word or PDF',sa5:'11 languages and color themes',sa6:'Free daily gift',sa7:'Video tutorials in your language',cap2:'A document with several references',
 th:'Video tutorials',tl:'Learn to use RefAPA7 with short videos on YouTube.',tbtn:'Open the playlist',
 tsoon:'Coming soon',tfb:'For now, the videos are in another language.',
 fdev:'an app by Aplicaciones Fenix Azul',fpriv:'Privacy policy',fterm:'Terms of use',fcont:'Contact',
