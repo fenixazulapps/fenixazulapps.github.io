@@ -89,6 +89,30 @@ section.alt .card{background:var(--bg)}
 .shots .phone{transform:none;width:100%}
 .shots figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:10px}
 
+/* demostración */
+.demo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:700;font-size:.95rem;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.dform label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);font-weight:600}
+.dform input,.dform select{font:inherit;font-size:1rem;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.dform .wide{grid-column:1/-1}
+.dnote{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.dres{margin-top:18px;background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px}
+.dres small{display:block;color:#9fb7d6;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.dres .ref{font:1.08rem/1.6 Georgia,"Times New Roman",serif;padding-left:.5in;text-indent:-.5in;overflow-wrap:anywhere;margin:0}
+.dres .est{margin:14px 0 0;font-size:.88rem;color:#cfe0f7}
+.dact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.dact .btn{padding:10px 16px;font-size:.95rem}
+.dact .btn.copy{background:#fff;color:#0F2A4A}
+.dact .btn.reset{background:transparent;border-color:#5d7ea8;color:#fff;cursor:pointer}
+.dact .btn.copy{cursor:pointer}
+section{scroll-margin-top:70px}
+@media (max-width:520px){.dres .ref{padding-left:.3in;text-indent:-.3in}}
+.dcta{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:.95rem}
+.dcta .btn{background:var(--navy);color:#fff}
+
 /* tutoriales */
 .tut{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .tut .btn{background:var(--navy);color:#fff}
@@ -112,6 +136,7 @@ footer p{margin:0;flex-basis:100%;color:#9fb7d6;font-size:.85rem}
     <nav class="menu" aria-label="Principal">
       <a href="#ventajas" data-i="nav1">Ventajas</a>
       <a href="#como" data-i="nav2">Cómo funciona</a>
+      <a href="#prueba" data-i="nav4">Pruébala</a>
       <a href="#tutoriales" data-i="nav3">Tutoriales</a>
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-l="es" aria-pressed="true">ES</button>
@@ -174,6 +199,25 @@ footer p{margin:0;flex-basis:100%;color:#9fb7d6;font-size:.85rem}
   </div>
 </section>
 
+<section id="prueba">
+  <div class="wrap">
+    <h2 data-i="dh">Pruébala aquí</h2>
+    <p class="lead" data-i="dl">Elige un tipo de recurso, cambia los datos y mira cómo RefAPA7 arma la referencia en APA 7. Es una muestra con 3 de los 81 tipos.</p>
+    <div class="demo">
+      <div class="tabs" role="tablist" id="dtabs"></div>
+      <p class="dnote" id="dnote"></p>
+      <div class="dform" id="dform"></div>
+      <div class="dres">
+        <small id="dlab"></small>
+        <p class="ref" id="dref" aria-live="polite"></p>
+        <p class="est" id="dest"></p>
+        <div class="dact"><button class="btn copy" id="dcopy" type="button"></button><button class="btn reset" id="dreset" type="button"></button><span id="dok" role="status"></span></div>
+      </div>
+      <div class="dcta"><span id="dcta"></span><a class="btn" id="dplay" href="https://play.google.com/store/apps/details?id=com.fenixazulapps.refapa7" rel="noopener"></a></div>
+    </div>
+  </div>
+</section>
+
 <section id="capturas">
   <div class="wrap">
     <h2 data-i="ph">La app por dentro</h2>
@@ -218,7 +262,17 @@ footer p{margin:0;flex-basis:100%;color:#9fb7d6;font-size:.85rem}
 var FALLBACK='en';
 /* ---------- Textos ---------- */
 var T={
-es:{nav1:'Ventajas',nav2:'Cómo funciona',nav3:'Tutoriales',h1a:'Tus referencias APA 7,',h1b:'paso a paso',
+es:{d:{
+ tabs:['Libro','Artículo de revista','Página web'],ex:'Datos de ejemplo: cámbielos por los suyos. Todo se calcula en su navegador; no se envía nada.',
+ lab:'Referencia APA 7',est:'Estructura aplicada',copy:'Copiar referencia',reset:'Restaurar ejemplo',ok:'Copiada',cta:'¿Quieres los 81 tipos, la búsqueda por DOI y los documentos en Word?',play:'Descargar la app',
+ and:' y ',nd:'s. f.',ed:function(n){return n+'.ª ed.'},
+ months:['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+ f:{a1s:'Apellido(s) del autor',a1n:'Nombre(s) del autor',a2s:'Apellido(s) del 2.º autor (opcional)',a2n:'Nombre(s) del 2.º autor',year:'Año',title:'Título',pub:'Editorial',edi:'Edición',art:'Título del artículo',jr:'Nombre de la revista',vol:'Volumen',iss:'Número',pg:'Páginas (ej. 45-60)',doi:'DOI',au:'Autor (organización, o persona como «Pérez, J.»)',mo:'Mes',day:'Día',pt:'Título de la página',site:'Nombre del sitio (si es distinto del autor)',url:'Enlace',none:'—'},
+ st:['Apellido, Inicial. (Año). Título (n.ª ed.). Editorial.','Apellido, Inicial. (Año). Título del artículo. Revista, volumen(número), páginas. https://doi.org/…','Autor. (Año, día mes). Título de la página. Sitio web. Enlace'],
+ ex1:{a1s:'García Márquez',a1n:'Gabriel',year:'2004',title:'Cien años de soledad',pub:'Cátedra'},
+ ex2:{a1s:'Pérez',a1n:'Ana',a2s:'Gómez',a2n:'Luis',year:'2020',art:'Hábitos de estudio en universitarios',jr:'Revista de Psicología Educativa',vol:'12',iss:'3',pg:'45-60',doi:'10.1234/rpe.2020.123'},
+ ex3:{au:'Organización Mundial de la Salud',year:'2023',mo:'8',day:'21',pt:'Alimentación sana',site:'',url:'https://www.ejemplo.org/alimentacion-sana'}
+},nav4:'Pruébala',dh:'Pruébala aquí',dl:'Elige un tipo de recurso, cambia los datos y mira cómo RefAPA7 arma la referencia en APA 7. Es una muestra con 3 de los 81 tipos.',nav1:'Ventajas',nav2:'Cómo funciona',nav3:'Tutoriales',h1a:'Tus referencias APA 7,',h1b:'paso a paso',
 sub:'Responde unas preguntas sencillas y RefAPA7 arma la referencia con el formato correcto. Sin cuenta, sin complicaciones.',
 play:'Descargar en Google Play',seetut:'Ver tutoriales',ytb:'Canal de YouTube',t1:'Gratis',t2:'81 tipos de recurso',t3:'11 idiomas',t4:'Sin cuenta',
 vh:'Hecha para citar bien, sin memorizar normas',vl:'RefAPA7 te hace las preguntas según el tipo de recurso y se encarga del orden, la cursiva, las mayúsculas y la puntuación.',
@@ -240,7 +294,17 @@ fdev:'una app de Aplicaciones Fenix Azul',fpriv:'Política de privacidad',fterm:
 fnote:'APA es una marca de la American Psychological Association. RefAPA7 es una app independiente y no está afiliada a la APA. Google Play es una marca de Google LLC.',
 alt1:'Pantalla de RefAPA7 con una referencia APA 7 generada',alt2:'Referencia generada con la estructura aplicada',alt3:'Documento con varias referencias listo para descargar',
 title:'RefAPA7 · Referencias APA 7 paso a paso'},
-en:{nav1:'Features',nav2:'How it works',nav3:'Tutorials',h1a:'Your APA 7 references,',h1b:'step by step',
+en:{d:{
+ tabs:['Book','Journal article','Web page'],ex:'Sample data: replace it with yours. Everything is calculated in your browser; nothing is sent.',
+ lab:'APA 7 reference',est:'Structure applied',copy:'Copy reference',reset:'Restore example',ok:'Copied',cta:'Want all 81 types, DOI lookup and Word documents?',play:'Get the app',
+ and:', & ',nd:'n.d.',ed:function(n){var k=n%100,x=(k>=11&&k<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');return n+x+' ed.'},
+ months:['','January','February','March','April','May','June','July','August','September','October','November','December'],
+ f:{a1s:'Author last name',a1n:'Author first name(s)',a2s:'2nd author last name (optional)',a2n:'2nd author first name(s)',year:'Year',title:'Title',pub:'Publisher',edi:'Edition',art:'Article title',jr:'Journal name',vol:'Volume',iss:'Issue',pg:'Pages (e.g. 45-60)',doi:'DOI',au:'Author (organization, or person as “Smith, J.”)',mo:'Month',day:'Day',pt:'Page title',site:'Site name (if different from the author)',url:'URL',none:'—'},
+ st:['Last name, Initial. (Year). Title (nth ed.). Publisher.','Last name, Initial. (Year). Article title. Journal, volume(issue), pages. https://doi.org/…','Author. (Year, Month day). Page title. Site name. URL'],
+ ex1:{a1s:'Orwell',a1n:'George',year:'1949',title:'Nineteen eighty-four',pub:'Secker & Warburg'},
+ ex2:{a1s:'Smith',a1n:'Anna',a2s:'Lopez',a2n:'Daniel',year:'2020',art:'Study habits in university students',jr:'Journal of Educational Psychology',vol:'12',iss:'3',pg:'45-60',doi:'10.1234/jep.2020.123'},
+ ex3:{au:'World Health Organization',year:'2023',mo:'8',day:'21',pt:'Healthy diet',site:'',url:'https://www.example.org/healthy-diet'}
+},nav4:'Try it',dh:'Try it here',dl:'Pick a resource type, change the data and see how RefAPA7 builds the APA 7 reference. This is a sample with 3 of the 81 types.',nav1:'Features',nav2:'How it works',nav3:'Tutorials',h1a:'Your APA 7 references,',h1b:'step by step',
 sub:'Answer a few simple questions and RefAPA7 builds the reference in the correct format. No account, no hassle.',
 play:'Get it on Google Play',seetut:'Watch tutorials',ytb:'YouTube channel',t1:'Free',t2:'81 resource types',t3:'11 languages',t4:'No account',
 vh:'Built to cite correctly, without memorizing rules',vl:'RefAPA7 asks the right questions for each resource type and takes care of order, italics, capitalization and punctuation.',
@@ -286,6 +350,103 @@ function pintaTut(){
   b.href=u;b.target='_blank';b.setAttribute('aria-disabled','false');
   document.getElementById('tutTxt').textContent=t.tbtn;n.textContent=fb?t.tfb:'';
 }
+/* ---------- Demostración (3 tipos) ---------- */
+(function(){
+  var cur=0,vals=[{},{},{}],L=null;
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function cap(x){x=(x||'').trim();return x?x.charAt(0).toUpperCase()+x.slice(1):''}
+  function ini(n){return (n||'').trim().split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+'.'}).join(' ')}
+  function per(sn,gn){sn=cap(sn);var i=ini(gn);return sn?(i?sn+', '+i:sn):''}
+  function dot(x){return /[.?!]$/.test(x)?x:x+'.'}
+  function authors(v){
+    var a=per(v.a1s,v.a1n),b=per(v.a2s,v.a2n);
+    if(a&&b)a=a+L.and+b;else if(!a)a=b;
+    return a?dot(a):''}
+  function yr(v){var y=(v.year||'').trim();return /^\d{4}[a-z]?$/.test(y)?y:L.nd}
+  function url(d){d=(d||'').trim();if(!d)return '';return /^https?:/i.test(d)?d:(/^10\./.test(d)?'https://doi.org/'+d:d)}
+  function build(){
+    var v=vals[cur],h='';
+    if(cur===0){
+      var t=cap(v.title),e=parseInt(v.edi,10),ed=(e>1)?' ('+L.ed(e)+')':'',au=authors(v),y='('+yr(v)+').';
+      if(!t)return '';
+      var ti='<i>'+esc(t)+'</i>'+esc(ed);ti=/[.?!]$/.test(t)&&!ed?ti:ti+'.';
+      if(/[?!]$/.test(t)&&!ed)ti='<i>'+esc(t)+'</i>';
+      h=(au?esc(au)+' '+y+' '+ti:ti+' '+y);
+      if(v.pub&&v.pub.trim())h+=' '+esc(dot(cap(v.pub)));
+    }else if(cur===1){
+      var at=cap(v.art),jr=(v.jr||'').trim(),au2=authors(v),y2='('+yr(v)+').';
+      if(!at)return '';
+      var jt=esc(jr);if(v.vol&&v.vol.trim())jt+=', '+esc(v.vol.trim());
+      var tail=jr?'<i>'+jt+'</i>':'';
+      if(jr&&v.iss&&v.iss.trim())tail+='('+esc(v.iss.trim())+')';
+      if(jr&&v.pg&&v.pg.trim())tail+=', '+esc(v.pg.trim().replace(/\s*[-–—]\s*/,'–'));
+      if(tail)tail=dot(tail.replace(/\.$/,''))
+      h=(au2?esc(au2)+' '+y2+' ':'')+esc(dot(at))+(au2?'':' '+y2)+(tail?' '+tail:'');
+      var d=url(v.doi);if(d)h+=' '+esc(d);
+    }else{
+      var pt=cap(v.pt),au3=(v.au||'').trim(),site=(v.site||'').trim(),yy=(v.year||'').trim(),dt;
+      if(!pt)return '';
+      var mo=parseInt(v.mo,10),dy=parseInt(v.day,10);
+      if(/^\d{4}$/.test(yy)){dt=yy;if(mo>=1&&mo<=12){dt+=', '+(L===DEFS.es?(dy?dy+' de ':'')+L.months[mo]:L.months[mo]+(dy?' '+dy:''))}}else dt=L.nd;
+      var tt='<i>'+esc(pt)+'</i>'+(/[.?!]$/.test(pt)?'':'.');
+      h=au3?esc(dot(cap(au3)))+' ('+esc(dt)+'). '+tt:tt+' ('+esc(dt)+').';
+      if(site&&site.toLowerCase()!==au3.toLowerCase())h+=' '+esc(dot(site));
+      if(v.url&&v.url.trim())h+=' '+esc(v.url.trim());
+    }
+    return h;
+  }
+  var DEFS={es:null,en:null};
+  function exOf(i){return L['ex'+(i+1)]}
+  function fieldsOf(i){return i===0?['a1s','a1n','a2s','a2n','year','title','pub','edi']:i===1?['a1s','a1n','a2s','a2n','year','art','jr','vol','iss','pg','doi']:['au','year','mo','day','pt','site','url']}
+  function paint(){
+    var r=document.getElementById('dref'),h=build();
+    r.innerHTML=h||'&nbsp;';
+    document.getElementById('dest').textContent=L.est+': '+L.st[cur];
+  }
+  function form(){
+    var f=document.getElementById('dform');f.textContent='';
+    fieldsOf(cur).forEach(function(k){
+      var lb=document.createElement('label'),sp=document.createElement('span'),el;
+      sp.textContent=L.f[k];
+      if(k==='mo'||k==='edi'){
+        el=document.createElement('select');
+        if(k==='mo'){for(var m=0;m<=12;m++){var o=document.createElement('option');o.value=m?String(m):'';o.textContent=m?L.months[m]:L.f.none;el.appendChild(o)}}
+        else{['','2','3','4','5','6'].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n?L.ed(+n).replace(/ ed\.$/,''):L.f.none;el.appendChild(o)})}
+      }else{el=document.createElement('input');el.type='text';if(k==='year'||k==='day'||k==='vol'||k==='iss'){el.inputMode='numeric'}if(k==='year')el.maxLength=5;if(k==='day')el.maxLength=2;el.autocomplete='off';el.spellcheck=false}
+      el.value=vals[cur][k]||'';
+      el.addEventListener('input',function(){vals[cur][k]=el.value;paint()});
+      el.addEventListener('change',function(){vals[cur][k]=el.value;paint()});
+      lb.appendChild(sp);lb.appendChild(el);
+      if(k==='title'||k==='art'||k==='pt'||k==='url'||k==='au'||k==='jr'||k==='site')lb.className='wide';
+      f.appendChild(lb);
+    });
+  }
+  function tabs(){
+    var t=document.getElementById('dtabs');t.textContent='';
+    L.tabs.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.role='tab';b.textContent=n;b.setAttribute('aria-selected',i===cur?'true':'false');b.addEventListener('click',function(){cur=i;tabs();form();paint()});t.appendChild(b)});
+  }
+  function reset(){vals[cur]=JSON.parse(JSON.stringify(exOf(cur)));form();paint()}
+  window.demoRender=function(lang){
+    var first=!L,prev=L;L=DEFS[lang]||DEFS.es;
+    if(first||prev!==L){vals=[JSON.parse(JSON.stringify(L.ex1)),JSON.parse(JSON.stringify(L.ex2)),JSON.parse(JSON.stringify(L.ex3))]}
+    tabs();form();paint();
+    document.getElementById('dnote').textContent=L.ex;document.getElementById('dlab').textContent=L.lab;
+    document.getElementById('dcopy').textContent=L.copy;document.getElementById('dreset').textContent=L.reset;
+    document.getElementById('dcta').textContent=L.cta;document.getElementById('dplay').textContent=L.play;document.getElementById('dok').textContent='';
+  };
+  document.getElementById('dreset').addEventListener('click',reset);
+  document.getElementById('dcopy').addEventListener('click',function(){
+    var r=document.getElementById('dref'),ok=document.getElementById('dok'),txt=r.innerText.trim(),h=r.innerHTML;
+    function fin(){ok.textContent=L.ok;setTimeout(function(){ok.textContent=''},1800)}
+    try{
+      if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+        navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]).then(fin,function(){navigator.clipboard.writeText(txt).then(fin,function(){})});return}
+      navigator.clipboard.writeText(txt).then(fin,function(){})
+    }catch(e){}
+  });
+  window.demoInit=function(T){DEFS.es=T.es.d;DEFS.en=T.en.d};
+})();
+
 function aplica(l){
   lang=T[l]?l:'es';var t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   [].forEach.call(document.querySelectorAll('[data-i]'),function(e){if(t[e.dataset.i]!=null)e.textContent=t[e.dataset.i]});
@@ -293,9 +454,11 @@ function aplica(l){
   [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false')});
   try{localStorage.setItem('ra7_web_lang',lang)}catch(e){}
   pintaTut();
+  if(window.demoRender)demoRender(lang);
 }
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){aplica(b.dataset.l)})});
 var ini='es';try{ini=localStorage.getItem('ra7_web_lang')||((navigator.language||'es').slice(0,2)==='es'?'es':'en')}catch(e){}
+demoInit(T);
 aplica(ini);
 fetch('tutoriales.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j)Object.keys(j).forEach(function(k){if(typeof j[k]==='string'&&esYT(j[k]))tut[k]=j[k]});pintaTut()}).catch(function(){});
 </script>
